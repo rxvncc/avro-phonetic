@@ -1,0 +1,43 @@
+# Build and test the layout
+
+The [generator](../tools/generate.py) converts the [phonetic rules](../rules.json) into the [m17n layout](../bn-avro-phonetic.mim). If you only want to use the layout, follow the [installation guide](install.md).
+
+Run the commands below from the repository root.
+
+## Change a rule
+
+1. Record the source and date of the change in the [rule history](history.md).
+2. Add a case to [tests/cases.tsv](../tests/cases.tsv). Separate the keystrokes and expected output with a single tab.
+3. Edit `rules.json` and regenerate the layout with Python 3.9 or later.
+
+```sh
+python3 tools/generate.py
+```
+
+Commit the generated file alongside the updated rules and tests so users can download the layout directly.
+
+## Verify the generated file
+
+This command checks that the layout matches the rules without rewriting the file.
+
+```sh
+python3 tools/generate.py --check
+```
+
+## Run the tests
+
+On Fedora, install the test dependencies.
+
+```sh
+sudo dnf install gcc pkgconf-pkg-config m17n-lib-devel m17n-db
+```
+
+Then run the [test suite](../tests/check).
+
+```sh
+tests/check
+```
+
+The suite verifies the generated file, then runs a [C program](../tests/keys.c) that sends each test sequence to m17n and checks the exact output. It uses a temporary home directory and leaves your desktop settings unchanged.
+
+[Back to the README](../README.md)
