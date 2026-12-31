@@ -1,0 +1,19 @@
+{
+  "name": "@rxvncc/avro-phonetic",
+  "version": "0.1.0",
+  "description": "Rule-based Avro Phonetic transliteration for Bangla",
+  "license": "MIT",
+  "author": "Reshad Ahammed Ayon",
+  "repository": "github:rxvncc/avro-phonetic",
+  "type": "module",
+  "exports": "./js/index.js",
+  "types": "./js/index.d.ts",
+  "files": [
+    "js/index.js",
+    "js/index.d.ts",
+    "data/rules.json"
+  ],
+  "scripts": {
+    "test": "node --test js/test.js"
+  }
+}

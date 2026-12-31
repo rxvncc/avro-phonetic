@@ -1,4 +1,4 @@
-# Build and test the layout
+# Build and test Avro Phonetic
 
 The [generator](../m17n/generate.py) converts the [phonetic rules](../data/rules.json) into the [m17n layout](../m17n/bn-avro-phonetic.mim). If you only want to use the layout, follow the [installation guide](install.md).
 
@@ -34,7 +34,7 @@ This command checks that the layout matches the rules without rewriting the file
 python3 m17n/generate.py --check
 ```
 
-## Run the tests
+## Run the m17n tests
 
 On Fedora, install the test dependencies.
 
@@ -49,5 +49,25 @@ m17n/check.sh
 ```
 
 The suite verifies the generated file, then runs a [C program](../m17n/keys.c) that sends each test sequence to m17n and checks the exact output. It uses a temporary home directory and leaves your desktop settings unchanged.
+
+## JavaScript
+
+Run the tests with a modern Node.js release that supports JSON import attributes and Python 3.9 or later. No dependency installation or build step is needed.
+
+```sh
+npm test
+```
+
+The [JavaScript tests](../js/test.js) read the shared cases and run `python3 tools/reference.py --cases` to check the same examples as m17n. Python is only needed for testing. Run both suites after changes to the rules.
+
+To try the npm package locally, run `npm pack` at the repository root. In a separate project, install the resulting tarball with `npm install /path/to/the-file.tgz`. Use the package name in an ES module.
+
+```js
+import { transliterate } from "@rxvncc/avro-phonetic";
+
+transliterate("bangla"); // "বাংলা"
+```
+
+The package includes [data/rules.json](../data/rules.json) directly. Keep the relative path from [js/index.js](../js/index.js) intact when copying the files.
 
 [Back to the README](../README.md)
