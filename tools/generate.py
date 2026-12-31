@@ -164,7 +164,7 @@ def undo_actions(states):
 def generate():
     rules = Rules(json.loads((ROOT / "rules.json").read_text("utf-8"), object_pairs_hook=unique))
     states, maps = rules.transitions()
-    license_text = (ROOT / "LICENSE").read_text("utf-8").strip()
+    license_text = (ROOT / "LICENSE.txt").read_text("utf-8").strip()
     lines = [";; Avro Phonetic for Bangla. Generated from rules.json by tools/generate.py.",
              ";; Rules adapted from mugli/libavrophonetic with numeric punctuation from iAvro.",
              *(";; " + line if line else ";;" for line in license_text.splitlines()),
