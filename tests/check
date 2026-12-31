@@ -1,0 +1,13 @@
+#!/bin/sh
+# Check the distributed file with the real m17n library, without installing it.
+set -eu
+cd "$(dirname "$0")/.."
+python3 tools/generate.py --check
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+mkdir -p "$work/.m17n.d"
+cp bn-avro-phonetic.mim "$work/.m17n.d/"
+flags=$(pkg-config --cflags --libs m17n-shell)
+${CC:-cc} -std=c11 -Wall -Wextra tests/keys.c $flags -o "$work/keys"
+unset M17NDIR
+HOME="$work" "$work/keys" < tests/cases.tsv
