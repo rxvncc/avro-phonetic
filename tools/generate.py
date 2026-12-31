@@ -168,7 +168,7 @@ def generate():
     lines = [";; Avro Phonetic for Bangla. Generated from rules.json by tools/generate.py.",
              ";; Rules adapted from mugli/libavrophonetic with numeric punctuation from iAvro.",
              *(";; " + line if line else ";;" for line in license_text.splitlines()),
-             "", "(input-method bn avro-phonetic)", '(title "অ")',
+             "", "(input-method bn avro-phonetic)",
              '(description "Avro Phonetic for Bangla. Transliteration only. Type ovro for অভ্র.")',
              "", *undo_actions(states)]
     branches = defaultdict(list)

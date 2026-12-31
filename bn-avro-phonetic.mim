@@ -24,7 +24,6 @@
 ;; SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 (input-method bn avro-phonetic)
-(title "অ")
 (description "Avro Phonetic for Bangla. Transliteration only. Type ovro for অভ্র.")
 
 (macro
