@@ -23,6 +23,14 @@ Dates below use each Git commit’s author date. Issue dates use UTC.
 - **2025.** The later Windows converter edits, including the [license change][win-license], preserved the earlier typing rules. On May 26, Mehdi Hasan Khan [confirmed the team had agreed][colon-decision] to swap colon and visarga. The [tracking issue][colon-proposal] remains open, and neither the reviewed Windows code nor the later iAvro matcher implements the swap. For now a standalone `:` gives ঃ, and `` :` `` gives a literal colon. The June [Go README update][go-readme] discusses dictionary lookup.
 - **2026-10-12.** In Rifat Nabi’s iAvro Swift migration, [the exact-match end bound][swift] accepts an exclusive index equal to the input length. The [previous matcher][objc] rejected it. That difference lets the `rr` rule see the final `r` in `rrr`. We follow the newer behavior. The source shows the effect, but the commit does not claim a specific `rrr` fix.
 
+## Why `km` produces কম
+
+This layout keeps ক and ম separate, following the Java, JavaScript and Go rules. That preserves `ekmatro` → একমাত্র. It also means that `rukmiNI` produces রুকমিণী and the layout cannot form ক্ম.
+
+The [first public Windows revision](https://github.com/mugli/Avro-Keyboard/blob/fa4c0f8ab09aef932563ba2ca327eca37e105106/Keyboard%20and%20Spell%20checker/Classes/clsEnglishToBangla.pas#L568) already mapped `km` to ক্ম in 2010. The [2025 edits](https://github.com/mugli/Avro-Keyboard/blob/357e2bbb3dc93635b82e9d9b2d312bdd47757722/Keyboard%20and%20Spell%20checker/Classes/clsEnglishToBangla.pas#L657-L658) changed the formatting and capitalization of that line without changing its output.
+
+The [first Go converter](https://github.com/mugli/libavrophonetic/blob/d7c70e1920b06dec12c945c5fde29c71040fecee/pkg/transliterate/staticcnv/patterns.go#L402-L420) already lacked a `km` rule in March 2021. Its history shows no removal and gives no reason for the omission.
+
 ## Parser comparison
 
 | Keys | This layout | Windows parser with default JoNukta |
