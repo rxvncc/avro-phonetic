@@ -6,6 +6,8 @@ If you already have the m17n add-on for your input framework, you only need the 
 
 **[Download the layout](https://raw.githubusercontent.com/rxvncc/avro-phonetic/main/bn-avro-phonetic.mim)** · [Installation guide](docs/install.md)
 
+[Transliteration chart](docs/transliteration.md) · [Conjuncts (যুক্তবর্ণ)](docs/conjuncts.md)
+
 ## Credits
 
 [Mehdi Hasan Khan and the OmicronLab team](https://github.com/mugli/Avro-Keyboard) created Avro Phonetic. This is an independent project, unaffiliated with OmicronLab.

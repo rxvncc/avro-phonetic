@@ -16,6 +16,16 @@ python3 tools/generate.py
 
 Commit the generated file alongside the updated rules and tests so users can download the layout directly.
 
+## Update the references
+
+The [reference generator](../tools/reference.py) builds the [transliteration chart](transliteration.md) and [conjunct list](conjuncts.md) from the rules and selected examples. Edit the prose and combined spellings in the generator. Regenerate both pages and include them with the change.
+
+```sh
+python3 tools/reference.py
+```
+
+Every pattern needs an example. The test suite checks both pages for stale content and replays their inputs against the layout.
+
 ## Verify the generated file
 
 This command checks that the layout matches the rules without rewriting the file.
