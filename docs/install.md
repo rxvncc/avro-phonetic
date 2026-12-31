@@ -32,18 +32,32 @@ install -Dm644 bn-avro-phonetic.mim "$HOME/.m17n.d/bn-avro-phonetic.mim"
 
 ## 3. Add the input source
 
-Log out and back in, then add the layout to your input sources.
-
 ### GNOME with IBus
+
+Restart IBus to load the layout.
+
+```sh
+ibus restart
+```
 
 Open **Settings → Keyboard → Input Sources** and add an input source. Search for `avro` under **Bangla** or **Bengali**. Select **bn-avro-phonetic (m17n)** even if a separate `(tb)` entry appears.
 
+If the layout doesn't appear, log out and back in, then try again.
+
 ### Fcitx 5
+
+Restart Fcitx 5 in the background.
+
+```sh
+fcitx5 -rd
+```
+
+If your desktop manages Fcitx 5 and prevents it from restarting, log out and back in.
 
 Open **Fcitx Configuration**, search for `avro` and add **avro-phonetic (M17N)** to your input group. If the layout is hidden, clear **Only Show Current Language**.
 
 ## Uninstall
 
-Remove the input source and delete `~/.m17n.d/bn-avro-phonetic.mim`. To restore a previous layout, put your backup in the same directory. Log out and back in for the change to take effect.
+Remove the input source and delete `~/.m17n.d/bn-avro-phonetic.mim`. To restore a previous layout, put your backup in the same directory. Then restart your input framework as described above (`ibus restart` or `fcitx5 -rd`).
 
 [Back to the README](../README.md)
