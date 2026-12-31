@@ -1,4 +1,4 @@
-"""Build the two Markdown references and emit their examples for tests/keys.c."""
+"""Build the two Markdown references and emit their examples for m17n/keys.c."""
 
 import argparse
 import json
@@ -7,7 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-data = json.loads((ROOT / "rules.json").read_text(encoding="utf-8"))
+data = json.loads((ROOT / "data/rules.json").read_text(encoding="utf-8"))
 patterns = data["patterns"]
 cases = {}
 
@@ -376,7 +376,7 @@ and `ksh` (কশ). For forms that depend on surrounding letters, see
     notes = f"""## Coverage and sources
 
 The tables include every standalone consonant conjunct with a dedicated
-[rule](../rules.json), plus selected combinations of rules. They do not
+[rule](../data/rules.json), plus selected combinations of rules. They do not
 exhaust every possible combination. Vowel signs are covered in the
 [transliteration chart](transliteration.md#vowels).
 

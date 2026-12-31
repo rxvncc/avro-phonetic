@@ -20,7 +20,7 @@ sudo dnf install fcitx5-m17n
 
 ## 2. Save the layout
 
-[Download the layout](https://raw.githubusercontent.com/rxvncc/avro-phonetic/main/bn-avro-phonetic.mim). If your browser displays the file as text, press `Ctrl+S` and save it as `bn-avro-phonetic.mim`.
+[Download the layout](https://raw.githubusercontent.com/rxvncc/avro-phonetic/main/m17n/bn-avro-phonetic.mim). If your browser displays the file as text, press `Ctrl+S` and save it as `bn-avro-phonetic.mim`.
 
 > Back up any existing file with that name outside `~/.m17n.d/` before replacing it. This layout and [butter-fly04’s layout](https://github.com/butter-fly04/avro-m17n) share the same filename and m17n identifier.
 

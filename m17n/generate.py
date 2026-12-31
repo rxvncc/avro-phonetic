@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile rules.json to an m17n layout using only Python's standard library."""
+"""Compile data/rules.json to an m17n layout using only Python's standard library."""
 
 import argparse
 import itertools
@@ -9,7 +9,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LAYOUT = ROOT / "bn-avro-phonetic.mim"
+LAYOUT = ROOT / "m17n/bn-avro-phonetic.mim"
 
 
 def unique(pairs):
@@ -162,10 +162,10 @@ def undo_actions(states):
 
 
 def generate():
-    rules = Rules(json.loads((ROOT / "rules.json").read_text("utf-8"), object_pairs_hook=unique))
+    rules = Rules(json.loads((ROOT / "data/rules.json").read_text("utf-8"), object_pairs_hook=unique))
     states, maps = rules.transitions()
     license_text = (ROOT / "LICENSE.txt").read_text("utf-8").strip()
-    lines = [";; Avro Phonetic for Bangla. Generated from rules.json by tools/generate.py.",
+    lines = [";; Avro Phonetic for Bangla. Generated from data/rules.json by m17n/generate.py.",
              ";; Rules adapted from mugli/libavrophonetic with numeric punctuation from iAvro.",
              *(";; " + line if line else ";;" for line in license_text.splitlines()),
              "", "(input-method bn avro-phonetic)",
@@ -197,6 +197,6 @@ if __name__ == "__main__":
     generated = generate().encode("utf-8")
     if args.check:
         if not LAYOUT.exists() or LAYOUT.read_bytes() != generated:
-            raise SystemExit("Run python3 tools/generate.py to update the layout")
+            raise SystemExit("Run python3 m17n/generate.py to update the layout")
     else:
         LAYOUT.write_bytes(generated)

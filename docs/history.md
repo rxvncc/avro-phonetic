@@ -51,11 +51,11 @@ The [first Go converter](https://github.com/mugli/libavrophonetic/blob/d7c70e192
 | `3.14` | ৩.১৪ | ৩.১৪ |
 | `12:30` | ১২:৩০ | ১২ঃ৩০ |
 
-The [exact-output tests](../tests/cases.tsv) also cover case sensitivity and ordinal endings with autocorrect disabled.
+The [exact-output tests](../data/cases.tsv) also cover case sensitivity and ordinal endings with autocorrect disabled.
 
 ## Reading and verifying the rules
 
-[The rule file](../rules.json) is UTF-8. We exported the Go rule records, kept a single copy of the identical `Sc` entries and folded the unreachable `AZ` and `` A` `` spellings into their lowercase equivalents. This leaves **286 reachable tokens**, 22 with context conditions. The only additions to the Go rule data are the two next-digit conditions. We also checked every normalized entry against [iAvro’s data][data]. The `rrr` decision concerns the matcher, so it needs no new token.
+[The rule file](../data/rules.json) is UTF-8. We exported the Go rule records, kept a single copy of the identical `Sc` entries and folded the unreachable `AZ` and `` A` `` spellings into their lowercase equivalents. This leaves **286 reachable tokens**, 22 with context conditions. The only additions to the Go rule data are the two next-digit conditions. We also checked every normalized entry against [iAvro’s data][data]. The `rrr` decision concerns the matcher, so it needs no new token.
 
 1. Lowercase ASCII letters except those in `case_sensitive`, then take the longest matching token. Pass through an unmatched key.
 2. Evaluate the token’s `conditions` in order. Every test in a clause must pass. `prev` and `next` address the immediately adjacent folded input keys, independently of the Bangla output. A leading `!` negates a test. `punctuation` includes word boundaries and digits.
@@ -69,13 +69,13 @@ For long compositions the layout saves two positions at completed token boundari
 
 ### Verification
 
-- The [local suite](../tests/check) verifies regeneration and exercises m17n with a fresh context per case. It includes [original Go examples][go-tests], disputed spellings and Backspace. The same 90 cases passed separately in private IBus 1.5.35 / ibus-m17n 1.4.42 and Fcitx 5.1.25 / fcitx5-m17n 5.1.9 sessions on Fedora with m17n-lib 1.8.7.
+- The [local suite](../m17n/check.sh) verifies regeneration and exercises m17n with a fresh context per case. It includes [original Go examples][go-tests], disputed spellings and Backspace. The same 90 cases passed separately in private IBus 1.5.35 / ibus-m17n 1.4.42 and Fcitx 5.1.25 / fcitx5-m17n 5.1.9 sessions on Fedora with m17n-lib 1.8.7.
 - In a separate audit the generated file matched all 414 literal input/output assertions extracted from [the Java test suite][java-tests]. Only the inputs and expected text were used.
 - For every string of one to three ASCII letters and digits (242,234 inputs), we sent each string to m17n, pressed Space and stripped that terminating space. Exact results matched [Okkhor][okkhor] and [butter-fly04’s earlier m17n port][prior]. Both were comparison implementations. The rule data here came from the Go source. Go and [ibus-avro][ibus] differed from this layout on `rrr` alone in that set, producing র্র. The alphanumeric set cannot test punctuation.
 - The [Windows converter][windows] differed on 7,924 of those inputs. We compiled the parser under Free Pascal in Delphi Unicode mode with stubs for Windows dependencies, autocorrect off and JoNukta at its default. This measures parser differences across synthetic strings. It tells us little about their frequency in everyday Bangla.
 - We inspected iAvro’s rule data and matcher source. We did not run the macOS app, the Windows GUI or Ridmik. The cross-project comparisons above are review findings, separate from the small offline suite.
 
-For future edits, add a dated source and a regression example first. Edit [rules.json](../rules.json), regenerate the file and run [the checks](development.md). Preserve the [upstream MIT notice][license] in the standalone file.
+For future edits, add a dated source and a regression example first. Edit [data/rules.json](../data/rules.json), regenerate the file and run [the checks](development.md). Preserve the [upstream MIT notice][license] in the standalone file.
 
 [go]: https://github.com/mugli/libavrophonetic/blob/1e2c2ae984b809a5df21c36997054425a35cd0da/rulebasedconv/rules_source.go#L1-L19
 [discussion]: https://github.com/OpenBangla/OpenBangla-Keyboard/discussions/495

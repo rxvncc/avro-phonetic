@@ -1,4 +1,4 @@
-;; Avro Phonetic for Bangla. Generated from rules.json by tools/generate.py.
+;; Avro Phonetic for Bangla. Generated from data/rules.json by m17n/generate.py.
 ;; Rules adapted from mugli/libavrophonetic with numeric punctuation from iAvro.
 ;; MIT License
 ;;

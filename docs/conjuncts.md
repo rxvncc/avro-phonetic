@@ -468,7 +468,7 @@ and `ksh` (কশ). For forms that depend on surrounding letters, see
 ## Coverage and sources
 
 The tables include every standalone consonant conjunct with a dedicated
-[rule](../rules.json), plus selected combinations of rules. They do not
+[rule](../data/rules.json), plus selected combinations of rules. They do not
 exhaust every possible combination. Vowel signs are covered in the
 [transliteration chart](transliteration.md#vowels).
 

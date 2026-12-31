@@ -2,8 +2,8 @@
 
 - Keep the layout self-contained and rule-based. Leave out dictionaries, suggestions and autocorrect.
 - Write documentation in English. Use Bengali only where needed to show exact text. Keep guides in `docs/` and omit typing tips.
-- For rule changes, record the source and date in `docs/history.md` and add a regression case to `tests/cases.tsv`.
-- Edit `rules.json` or `tools/generate.py`, then run `python3 tools/generate.py` and `tests/check`. Include the regenerated `.mim` file with the change.
+- For rule changes, record the source and date in `docs/history.md` and add a regression case to `data/cases.tsv`. Keep Backspace cases in `m17n/backspace.tsv`.
+- Edit `data/rules.json` or `m17n/generate.py`, then run `python3 m17n/generate.py` and `m17n/check.sh`. Include the regenerated `.mim` file with the change.
 
 ## Commits
 
